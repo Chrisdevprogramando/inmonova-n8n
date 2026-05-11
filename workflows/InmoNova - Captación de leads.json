@@ -1,0 +1,111 @@
+{
+  "name": "InmoNova - Captación de leads",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "inmonova-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2c5570f2-f153-443c-a8ce-98e31d117f22",
+      "name": "Webhook",
+      "webhookId": "87429e37-e8e2-40e7-a200-f1c9ac080fa0"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1b7d4e6a-374e-460c-8abf-86437514d82a",
+              "name": "nombre",
+              "value": "Carlos Martínez",
+              "type": "string"
+            },
+            {
+              "id": "f22d2fa1-feca-4113-8496-edb743c2b5c9",
+              "name": "telefono",
+              "value": "600123456",
+              "type": "string"
+            },
+            {
+              "id": "108e560c-94e1-4e83-a859-353ddb585eb1",
+              "name": "presupuesto",
+              "value": "150000",
+              "type": "string"
+            },
+            {
+              "id": "3c3e3782-95c5-480d-aef4-2fe27d9f5528",
+              "name": "zona",
+              "value": "salamanca centro",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        -96
+      ],
+      "id": "ee655570-213d-4f23-8fc4-cb8f5f0ecf3c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -192
+      ],
+      "id": "d8e8328e-3463-416d-8e60-393c007178f5",
+      "name": "When clicking ‘Execute workflow’"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "144fc28a-f693-4ff8-b339-4d8d68b7f37b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bfc3ce6050e1ddded1f2abc41dd6ed6901ca207ac67a01797d6728e8ab5f786a"
+  },
+  "id": "laM6sbn4DBwWCqDI",
+  "tags": []
+}
